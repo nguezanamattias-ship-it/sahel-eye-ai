@@ -70,9 +70,9 @@
         </div>
       </div>
       <div class="flex items-center gap-gutter-md">
-        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+        <div id="api-status-badge" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
           <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">schedule</span>
-          <span class="text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Mise à jour : 26/12/2026</span>
+          <span id="api-status-text" class="text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Vérification API...</span>
         </div>
         <button id="theme-toggle" type="button" aria-label="Basculer thème" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
           <span id="theme-icon" class="material-symbols-outlined text-headline-md">light_mode</span>
@@ -97,12 +97,12 @@
       <div class="flex flex-col gap-gutter-xs">
         <div class="flex flex-wrap items-center gap-gutter-sm">
           <h1 class="font-headline text-headline-lg">Fiche de synthèse territoriale — Garoua</h1>
-          <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance">
+          <span id="niveau-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance">
             <span class="material-symbols-outlined text-body-md">warning</span>
-            <span class="text-label-sm">Vigilance</span>
+            <span id="niveau-text" class="text-label-sm">Vigilance</span>
           </span>
         </div>
-        <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rapport structuré des 7 éléments obligatoires de traçabilité (§8 du dossier technique)</span>
+        <span id="fiche-meta" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rapport structuré des 7 éléments obligatoires de traçabilité (§8 du dossier technique)</span>
       </div>
       <div class="flex flex-wrap items-center gap-gutter-sm">
         <button id="export-pdf" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"><span class="material-symbols-outlined text-body-md">picture_as_pdf</span><span class="text-label-lg">Exporter PDF</span></button>
@@ -117,7 +117,7 @@
     <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
       <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
         <h2 class="font-title text-title-md">1. Facteurs observés</h2>
-        <ul class="list-disc pl-4 flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <ul id="facteurs-list" class="list-disc pl-4 flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
           <li class="text-body-sm">FLOOD AI : 62 507 pixels d'eau (0,88 %), seuil VV -17 dB (Sentinel-1 RTC).</li>
           <li class="text-body-sm">DROUGHT AI : NDVI moyen 0,267 sur 13,6M pixels valides (Sentinel-2).</li>
           <li class="text-body-sm">Pluviométrie CHIRPS v3 : cumul de 42,52 mm sur 5 mois (déc → avr).</li>
@@ -184,8 +184,67 @@
   <script src="assets/theme.js"></script>
   <script>
     (function() {
+      var API_BASE = 'http://localhost:8001';
       var statusBox = document.getElementById('export-status');
       var statusText = document.getElementById('export-status-text');
+      var apiBadge = document.getElementById('api-status-text');
+      var niveauText = document.getElementById('niveau-text');
+      var niveauBadge = document.getElementById('niveau-badge');
+
+      // Fonction pour mettre à jour le badge de niveau selon la valeur
+      function setNiveau(niveau) {
+        niveauText.textContent = niveau;
+        niveauBadge.className = niveauBadge.className.replace(/bg-\S+/g, '');
+        niveauBadge.classList.remove('bg-level-info-container', 'bg-level-vigilance-container', 'bg-level-high-risk-container', 'bg-level-insufficient-container');
+        niveauBadge.classList.remove('text-on-level-info-container', 'text-on-level-vigilance-container', 'text-on-level-high-risk-container', 'text-on-level-insufficient-container');
+        niveauBadge.classList.remove('border-level-info', 'border-level-vigilance', 'border-level-high-risk', 'border-level-insufficient');
+        if (niveau === 'Information') {
+          niveauBadge.classList.add('bg-level-info-container', 'text-on-level-info-container', 'border-level-info');
+        } else if (niveau === 'Vigilance') {
+          niveauBadge.classList.add('bg-level-vigilance-container', 'text-on-level-vigilance-container', 'border-level-vigilance');
+        } else if (niveau.includes('Risque')) {
+          niveauBadge.classList.add('bg-level-high-risk-container', 'text-on-level-high-risk-container', 'border-level-high-risk');
+        } else {
+          niveauBadge.classList.add('bg-level-insufficient-container', 'text-on-level-insufficient-container', 'border-level-insufficient');
+        }
+      }
+
+      // Appel API /api/v1/status pour le badge en-tête
+      async function checkAPI() {
+        try {
+          var r = await fetch(API_BASE + '/api/v1/status', { signal: AbortSignal.timeout(2000) });
+          if (r.ok) {
+            var data = await r.json();
+            if (data.pipeline === 'opérationnel') {
+              apiBadge.textContent = 'API connectée · Pipeline opérationnel';
+              apiBadge.classList.add('text-level-info');
+              apiBadge.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            } else {
+              apiBadge.textContent = 'API connectée · Pipeline non exécuté';
+            }
+          }
+        } catch (e) {
+          apiBadge.textContent = 'API non disponible (mode démo statique)';
+        }
+      }
+
+      // Appel API /api/v1/results/fiche pour le niveau
+      async function loadFiche() {
+        try {
+          var r = await fetch(API_BASE + '/api/v1/results/fiche', { signal: AbortSignal.timeout(2000) });
+          if (r.ok) {
+            var data = await r.json();
+            if (data.niveau) setNiveau(data.niveau);
+          }
+        } catch (e) {
+          // Fallback : niveau hardcodé reste affiché
+        }
+      }
+
+      checkAPI();
+      loadFiche();
+
+      // Exports
       document.getElementById('export-pdf').addEventListener('click', function() {
         statusBox.hidden = false;
         statusText.textContent = 'Export PDF simulé. Dans le MVP final, cet export sera connecté aux fichiers data/outputs/fiche_synthese.txt et rapport_random_forest_flood.txt.';

@@ -73,9 +73,9 @@
         </div>
       </div>
       <div class="flex items-center gap-gutter-md">
-        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+        <div id="api-status-badge" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
           <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">schedule</span>
-          <span class="text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Mise à jour : 26/12/2026</span>
+          <span id="api-status-text" class="text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Vérification API...</span>
         </div>
         <button id="theme-toggle" type="button" aria-label="Basculer thème" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
           <span id="theme-icon" class="material-symbols-outlined text-headline-md">light_mode</span>
@@ -118,18 +118,18 @@
         <form id="field-report-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
           <label class="flex flex-col gap-gutter-xs">
             <span class="text-label-lg">Identifiant</span>
-            <input type="text" value="OBS-GAR-2026-015" readonly class="w-full rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md font-mono">
+            <input id="identifiant-input" type="text" value="OBS-GAR-2026-015" readonly class="w-full rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md font-mono">
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span class="text-label-lg">Type d'événement</span>
-            <select class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md">
+            <select id="type-select" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md">
               <option value="inondation">Inondation / eau stagnante</option>
               <option value="secheresse">Sécheresse / stress végétal</option>
             </select>
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span class="text-label-lg">Date et heure</span>
-            <input type="datetime-local" value="2026-12-30T10:30" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md font-mono">
+            <input id="date-input" type="datetime-local" value="2026-12-30T10:30" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md font-mono">
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span class="text-label-lg">Coordonnées GPS (Lat, Lon)</span>
@@ -140,7 +140,7 @@
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span class="text-label-lg">Source du signalement</span>
-            <select class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md">
+            <select id="source-select" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md">
               <option>Agent technique local</option>
               <option>Organisation agricole</option>
               <option>Signalement citoyen</option>
@@ -149,7 +149,7 @@
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span class="text-label-lg">Niveau de vérification</span>
-            <select class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md">
+            <select id="verif-select" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md">
               <option>Non vérifié (indice brut)</option>
               <option>Indice local avec photo</option>
               <option>Vérifié sur place</option>
@@ -157,7 +157,7 @@
           </label>
           <label class="md:col-span-2 flex flex-col gap-gutter-xs">
             <span class="text-label-lg">Description de l'observation</span>
-            <textarea rows="3" placeholder="Décrivez ce qui est observé sur place (hauteur d'eau, état des parcelles, route coupée...)" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md"></textarea>
+            <textarea id="description-input" rows="3" placeholder="Décrivez ce qui est observé sur place (hauteur d'eau, état des parcelles, route coupée...)" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md"></textarea>
           </label>
           <div class="flex flex-col gap-gutter-xs">
             <span class="text-label-lg">Photo facultative</span>
@@ -178,7 +178,7 @@
           </div>
         </form>
         <div id="report-saved" hidden role="status" class="mt-gutter-lg p-gutter-md rounded-md bg-level-info-container text-on-level-info-container border border-level-info">
-          <span class="text-body-sm">Signalement enregistré localement (statut : En attente de vérification). Dans le MVP final, cet envoi sera connecté à l'API FastAPI.</span>
+          <span id="report-saved-text" class="text-body-sm">Signalement enregistré localement (statut : En attente de vérification). Dans le MVP final, cet envoi sera connecté à l'API FastAPI.</span>
         </div>
       </section>
     </div>
@@ -197,6 +197,25 @@
   <script src="assets/theme.js"></script>
   <script>
     (function() {
+      var API_BASE = 'http://localhost:8001';
+      var apiBadge = document.getElementById('api-status-text');
+
+      // Vérification API
+      async function checkAPI() {
+        try {
+          var r = await fetch(API_BASE + '/api/v1/status', { signal: AbortSignal.timeout(2000) });
+          if (r.ok) {
+            apiBadge.textContent = 'API connectée';
+            apiBadge.classList.add('text-level-info');
+            apiBadge.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          }
+        } catch (e) {
+          apiBadge.textContent = 'API non disponible (mode démo statique)';
+        }
+      }
+      checkAPI();
+
+      // Carte de sélection GPS
       if (typeof L !== 'undefined') {
         var map = L.map('picker-map').setView([9.3042, 13.4018], 12);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }).addTo(map);
@@ -207,9 +226,51 @@
           document.getElementById('gps-input').value = e.latlng.lat.toFixed(4) + ', ' + e.latlng.lng.toFixed(4);
         });
       }
-      document.getElementById('field-report-form').addEventListener('submit', function(e) {
+
+      // Soumission formulaire → API
+      document.getElementById('field-report-form').addEventListener('submit', async function(e) {
         e.preventDefault();
-        document.getElementById('report-saved').hidden = false;
+
+        var gps = document.getElementById('gps-input').value.split(',').map(s => parseFloat(s.trim()));
+        var lat = gps[0] || 9.3042;
+        var lon = gps[1] || 13.4018;
+
+        var identifiant = 'OBS-GAR-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(Math.random()*900+100);
+        document.getElementById('identifiant-input').value = identifiant;
+
+        var payload = {
+          identifiant: identifiant,
+          type_evenement: document.getElementById('type-select').value,
+          date_heure: document.getElementById('date-input').value,
+          latitude: lat,
+          longitude: lon,
+          source: document.getElementById('source-select').value,
+          niveau_verification: document.getElementById('verif-select').value,
+          description: document.getElementById('description-input').value || '',
+          photo_facultative: null
+        };
+
+        var savedBox = document.getElementById('report-saved');
+        var savedText = document.getElementById('report-saved-text');
+        savedBox.hidden = false;
+        savedText.textContent = 'Envoi en cours...';
+
+        try {
+          var r = await fetch(API_BASE + '/api/v1/reports/field', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(2000)
+          });
+          if (r.ok) {
+            var data = await r.json();
+            savedText.textContent = 'Signalement envoyé à l\'API (statut : ' + data.statut + '). Identifiant : ' + data.identifiant + '. En attente de vérification.';
+          } else {
+            savedText.textContent = 'API disponible mais erreur HTTP ' + r.status + '. Signalement non enregistré côté serveur.';
+          }
+        } catch (err) {
+          savedText.textContent = 'Signalement enregistré localement (statut : En attente de vérification). API non joignable, aucun envoi serveur.';
+        }
       });
     })();
   </script>
