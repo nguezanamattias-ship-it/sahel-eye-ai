@@ -92,6 +92,8 @@ Ce registre documente les sources de données \*\*prévues\*\* pour le projet. I
 
 | Observations locales | Consentement, vérification, protection des personnes ; signalements = indices, pas vérité terrain |
 
+| CHIRPS v3 | Miroir Digital Atlas : mois publiés avec délai (404 sur mois futurs) ; résolution ~5,5 km ; pas mesure de station |
+
 
 
 \---
@@ -177,4 +179,4 @@ Pour chaque source, compléter les champs suivants au fur et à mesure :
 \- Les observations locales ne sont pas encore organisées.
 
 \- Ce registre sera mis à jour à chaque nouvelle source ou transformation.
-
+| S10 | CHIRPS v3 (miroir Digital Atlas) | Précipitations mensuelles | Anomalies, SPI | ~5,5 km | 1981–aujourd'hui | Public (à vérifier) | ✅ Testé (5 mois) |

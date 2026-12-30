@@ -226,15 +226,14 @@ Surveiller les anomalies de végétation et de précipitations.
 
 
 
-\### 6.3 Indicateurs à intégrer
+### 6.3 Indicateurs implémentés
 
-\- SPI (indice standardisé de précipitations)
-
-\- Anomalie de pluie (CHIRPS)
-
-\- Humidité des sols (SMAP)
-
-\- Température de surface
+- **NDVI Sentinel-2** : ✅ implémenté (`src/ingestion/sentinel2.py`)
+- **CHIRPS v3 précipitations** : ✅ implémenté (`src/ingestion/chirps.py`)
+- **SPI simplifié** : ✅ implémenté avec garde-fou (< 6 mois → non calculé)
+- **Anomalie de pluie** : à intégrer (nécessite référence climatologique longue)
+- **Humidité des sols (SMAP)** : à intégrer
+- **Température de surface** : à intégrer
 
 
 
@@ -321,4 +320,14 @@ Pour reproduire :
 ```powershell
 
 python run\_all.py
+
+
+
+
+\## 10. Limites générale 
+
+
+
+- CHIRPS : mois futurs non encore publiés sur le miroir Digital Atlas (404)
+- SPI non calculé sur moins de 6 mois (garde-fou volontaire)
 
