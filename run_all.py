@@ -2,9 +2,10 @@
 SAHEL EYE AI — Script d'orchestration
 Lance tout le pipeline dans l'ordre :
   1. Ingestion Sentinel-2 (NDVI)
-  2. Ingestion Sentinel-1 RTC (eau détectée)
-  3. Moteur de fusion (fiche de synthèse)
-  4. Modèle Random Forest FLOOD AI
+  2. Ingestion CHIRPS v3 (précipitations + SPI)
+  3. Ingestion Sentinel-1 RTC (eau détectée)
+  4. Moteur de fusion (fiche de synthèse)
+  5. Modèle Random Forest FLOOD AI
 
 Usage :
     python run_all.py
@@ -16,6 +17,7 @@ import time
 
 STEPS = [
     ("Ingestion Sentinel-2 (NDVI)", "src\\ingestion\\sentinel2.py"),
+    ("Ingestion CHIRPS v3 (précipitations)", "src\\ingestion\\chirps.py"),
     ("Ingestion Sentinel-1 RTC (eau)", "src\\ingestion\\sentinel1.py"),
     ("Moteur de fusion", "src\\fusion\\moteur_decision.py"),
     ("Random Forest FLOOD AI", "src\\models\\flood\\random_forest.py"),
