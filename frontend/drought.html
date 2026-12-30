@@ -112,6 +112,7 @@
           <div id="drought-map" class="w-full h-full z-0"></div>
           <div class="absolute bottom-3 left-3 z-[400] rounded-md bg-light-surface-container/95 dark:bg-dark-surface-container/95 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
             <span class="text-label-sm">Échelle NDVI Sentinel-2</span>
+            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm bg-level-high-risk/70 border border-level-high-risk inline-block"></span><span class="text-body-sm">&lt; 0,15 : végétation très faible</span></div>
             <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm bg-level-vigilance/70 border border-level-vigilance inline-block"></span><span class="text-body-sm">0,15 – 0,30 : végétation faible / saison sèche</span></div>
             <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm bg-level-info/70 border border-level-info inline-block"></span><span class="text-body-sm">&gt; 0,30 : végétation active (ripisylve)</span></div>
           </div>
@@ -184,13 +185,36 @@
   <script src="assets/theme.js"></script>
   <script>
     (function() {
-      if (typeof L !== 'undefined') {
-        var map = L.map('drought-map').setView([9.30, 13.40], 11);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }).addTo(map);
-        L.rectangle([[9.10, 13.20], [9.50, 13.60]], { color: '#38bdf8', weight: 2, dashArray: '6, 4', fillOpacity: 0.03 }).addTo(map);
-        L.rectangle([[9.15, 13.22], [9.32, 13.38]], { color: '#f59e0b', weight: 1, fillColor: '#f59e0b', fillOpacity: 0.25 }).addTo(map).bindPopup('NDVI 0,21 – 0,27 (Saison sèche)');
-        L.polygon([[9.28, 13.35], [9.31, 13.44], [9.29, 13.45], [9.27, 13.36]], { color: '#10b981', weight: 1, fillColor: '#10b981', fillOpacity: 0.35 }).addTo(map).bindPopup('Ripisylve Bénoué · NDVI > 0,30');
-      }
+      if (typeof L === 'undefined') return;
+
+      // Vue centrée sur la zone NDVI (bounds 8.95–9.95 S, 13.18–14.18 E)
+      var map = L.map('drought-map').setView([9.45, 13.68], 11);
+
+      // Fond SATELLITE Esri (vraie vue satellite)
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics',
+        maxZoom: 18
+      }).addTo(map);
+
+      // Bbox zone pilote
+      var pilotBounds = [[9.10, 13.20], [9.50, 13.60]];
+      L.rectangle(pilotBounds, {
+        color: '#38bdf8', weight: 2, dashArray: '6, 4', fillOpacity: 0.04
+      }).addTo(map).bindPopup('<strong>Zone pilote Garoua</strong><br>bbox [13.20, 9.10, 13.60, 9.50]');
+
+      // Couche NDVI réelle depuis bounds.json
+      fetch('assets/layers/bounds.json')
+        .then(function(r) { return r.json(); })
+        .then(function(bounds) {
+          if (bounds.ndvi) {
+            var nb = [[bounds.ndvi[0], bounds.ndvi[1]], [bounds.ndvi[2], bounds.ndvi[3]]];
+            L.imageOverlay('assets/layers/ndvi_layer.png', nb, {
+              opacity: 0.85,
+              attribution: 'SAHEL EYE AI · Sentinel-2 NDVI'
+            }).addTo(map);
+          }
+        })
+        .catch(function(e) { console.warn('bounds.json non trouvé :', e); });
     })();
   </script>
 </body>

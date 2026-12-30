@@ -11,29 +11,19 @@
       darkMode: 'class',
       theme: { extend: {
         colors: {
-          'sky-accent': '#38bdf8', 'on-sky-accent': '#001e2c',
-          'level-info': '#10b981', 'on-level-info': '#052e16',
-          'level-info-container': '#064e3b', 'on-level-info-container': '#a7f3d0',
-          'level-vigilance': '#f59e0b', 'on-level-vigilance': '#1c1000',
-          'level-vigilance-container': '#451a03', 'on-level-vigilance-container': '#fde68a',
-          'level-high-risk': '#ef4444', 'on-level-high-risk': '#1c0505',
-          'level-high-risk-container': '#7f1d1d', 'on-level-high-risk-container': '#fecaca',
-          'level-insufficient': '#64748b', 'on-level-insufficient': '#ffffff',
-          'level-insufficient-container': '#334155', 'on-level-insufficient-container': '#e2e8f0',
-          'light-primary': '#00668a', 'light-on-primary': '#ffffff',
-          'light-primary-container': '#e3f3ff', 'light-on-primary-container': '#001e2c',
-          'light-surface': '#f8fafc', 'light-on-surface': '#0f172a',
-          'light-surface-container': '#ffffff', 'light-on-surface-container': '#0f172a',
-          'light-surface-container-high': '#f1f5f9', 'light-on-surface-container-high': '#0f172a',
-          'light-surface-variant': '#e2e8f0', 'light-on-surface-variant': '#334155',
-          'light-outline': '#64748b', 'light-outline-variant': '#cbd5e1',
-          'dark-primary': '#38bdf8', 'dark-on-primary': '#001e2c',
-          'dark-primary-container': '#00354a', 'dark-on-primary-container': '#c4e7ff',
-          'dark-surface': '#0f172a', 'dark-on-surface': '#f1f5f9',
-          'dark-surface-container': '#1e293b', 'dark-on-surface-container': '#f1f5f9',
-          'dark-surface-container-high': '#273549', 'dark-on-surface-container-high': '#f8fafc',
-          'dark-surface-variant': '#334155', 'dark-on-surface-variant': '#cbd5e1',
-          'dark-outline': '#64748b', 'dark-outline-variant': '#334155',
+          'sky-accent':'#38bdf8','on-sky-accent':'#001e2c',
+          'level-info':'#10b981','on-level-info':'#052e16','level-info-container':'#064e3b','on-level-info-container':'#a7f3d0',
+          'level-vigilance':'#f59e0b','on-level-vigilance':'#1c1000','level-vigilance-container':'#451a03','on-level-vigilance-container':'#fde68a',
+          'level-high-risk':'#ef4444','on-level-high-risk':'#1c0505','level-high-risk-container':'#7f1d1d','on-level-high-risk-container':'#fecaca',
+          'level-insufficient':'#64748b','on-level-insufficient':'#ffffff','level-insufficient-container':'#334155','on-level-insufficient-container':'#e2e8f0',
+          'light-primary':'#00668a','light-on-primary':'#ffffff','light-primary-container':'#e3f3ff','light-on-primary-container':'#001e2c',
+          'light-surface':'#f8fafc','light-on-surface':'#0f172a','light-surface-container':'#ffffff','light-on-surface-container':'#0f172a',
+          'light-surface-container-high':'#f1f5f9','light-on-surface-container-high':'#0f172a','light-surface-variant':'#e2e8f0','light-on-surface-variant':'#334155',
+          'light-outline':'#64748b','light-outline-variant':'#cbd5e1',
+          'dark-primary':'#38bdf8','dark-on-primary':'#001e2c','dark-primary-container':'#00354a','dark-on-primary-container':'#c4e7ff',
+          'dark-surface':'#0f172a','dark-on-surface':'#f1f5f9','dark-surface-container':'#1e293b','dark-on-surface-container':'#f1f5f9',
+          'dark-surface-container-high':'#273549','dark-on-surface-container-high':'#f8fafc','dark-surface-variant':'#334155','dark-on-surface-variant':'#cbd5e1',
+          'dark-outline':'#64748b','dark-outline-variant':'#334155',
         },
         borderRadius: { 'sm':'4px','DEFAULT':'6px','md':'8px','lg':'12px','full':'9999px' },
         spacing: { 'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'32px','page-margin':'16px' },
@@ -270,33 +260,76 @@
   <script src="assets/theme.js"></script>
   <script>
     (function() {
-      var mapSec = document.getElementById('tab-map');
-      var panelSec = document.getElementById('tab-panel');
-      if (typeof L !== 'undefined') {
-        var map = L.map('garoua-map', { zoomControl: true }).setView([9.30, 13.40], 11);
-        window._garouaMap = map;
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }).addTo(map);
-        L.rectangle([[9.10, 13.20], [9.50, 13.60]], { color: '#38bdf8', weight: 2, dashArray: '6, 4', fillOpacity: 0.04 }).addTo(map).bindPopup('<strong>Zone pilote Garoua</strong><br>bbox [13.20, 9.10, 13.60, 9.50]');
-        var floodLayer = L.layerGroup([
-          L.polygon([[9.285, 13.33], [9.298, 13.38], [9.305, 13.43], [9.292, 13.44], [9.280, 13.39]], { color: '#38bdf8', weight: 1.5, fillColor: '#38bdf8', fillOpacity: 0.45 }).bindPopup('Eau détectée (S1 RTC -17 dB) · Secteur Bénoué'),
-          L.circle([9.382, 13.495], { radius: 1800, color: '#38bdf8', weight: 1.5, fillColor: '#38bdf8', fillOpacity: 0.35 }).bindPopup('Surface humide / eau détectée · Plaine Pitoa')
-        ]).addTo(map);
-        var ndviLayer = L.layerGroup([
-          L.rectangle([[9.16, 13.24], [9.26, 13.38]], { color: '#f59e0b', weight: 1, fillColor: '#f59e0b', fillOpacity: 0.22 }).bindPopup('NDVI moyen zone : 0,267 (26/12/2026)')
-        ]);
-        L.circleMarker([9.295, 13.418], { radius: 7, color: '#1c1000', weight: 2, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(map).bindPopup('<strong>Point à vérifier #1</strong><br>Berges Bénoué — Garoua Est');
-        L.circleMarker([9.382, 13.495], { radius: 7, color: '#1c1000', weight: 2, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(map).bindPopup('<strong>Point à vérifier #2</strong><br>Plaine basse — Pitoa Sud');
-        var floodActive = true, ndviActive = false;
-        document.getElementById('toggle-flood-layer').addEventListener('click', function() {
-          floodActive = !floodActive;
-          if (floodActive) floodLayer.addTo(map); else map.removeLayer(floodLayer);
-        });
-        document.getElementById('toggle-ndvi-layer').addEventListener('click', function() {
-          ndviActive = !ndviActive;
-          if (ndviActive) ndviLayer.addTo(map); else map.removeLayer(ndviLayer);
-        });
-        document.getElementById('recenter-map').addEventListener('click', function() { map.setView([9.30, 13.40], 11); });
-      }
+      if (typeof L === 'undefined') return;
+
+      // Vue centrée sur Garoua à zoom 11 pour voir la zone pilote + les couches
+      var map = L.map('garoua-map', { zoomControl: true }).setView([9.30, 13.40], 11);
+      window._garouaMap = map;
+
+      // Fond satellite Esri
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics',
+        maxZoom: 18
+      }).addTo(map);
+
+      // Bbox zone pilote
+      var pilotBounds = [[9.10, 13.20], [9.50, 13.60]];
+      L.rectangle(pilotBounds, {
+        color: '#38bdf8', weight: 2, dashArray: '6, 4', fillOpacity: 0.04
+      }).addTo(map).bindPopup('<strong>Zone pilote Garoua</strong><br>bbox [13.20, 9.10, 13.60, 9.50]');
+
+      var floodLayer = null;
+      var ndviLayer = null;
+      var floodActive = true;
+      var ndviActive = false;
+
+      fetch('assets/layers/bounds.json')
+        .then(function(r) { return r.json(); })
+        .then(function(bounds) {
+          if (bounds.water) {
+            var wb = [[bounds.water[0], bounds.water[1]], [bounds.water[2], bounds.water[3]]];
+            floodLayer = L.imageOverlay('assets/layers/water_layer.png', wb, {
+              opacity: 0.9,
+              attribution: 'SAHEL EYE AI · Sentinel-1 RTC'
+            });
+            if (floodActive) floodLayer.addTo(map);
+          }
+          if (bounds.ndvi) {
+            var nb = [[bounds.ndvi[0], bounds.ndvi[1]], [bounds.ndvi[2], bounds.ndvi[3]]];
+            ndviLayer = L.imageOverlay('assets/layers/ndvi_layer.png', nb, {
+              opacity: 0.85,
+              attribution: 'SAHEL EYE AI · Sentinel-2 NDVI'
+            });
+            if (ndviActive) ndviLayer.addTo(map);
+          }
+        })
+        .catch(function(e) { console.warn('bounds.json non trouvé :', e); });
+
+      // Marqueurs zones à vérifier
+      L.circleMarker([9.295, 13.418], {
+        radius: 7, color: '#1c1000', weight: 2, fillColor: '#f59e0b', fillOpacity: 1
+      }).addTo(map).bindPopup('<strong>Point à vérifier #1</strong><br>Berges Bénoué — Garoua Est');
+
+      L.circleMarker([9.382, 13.495], {
+        radius: 7, color: '#1c1000', weight: 2, fillColor: '#f59e0b', fillOpacity: 1
+      }).addTo(map).bindPopup('<strong>Point à vérifier #2</strong><br>Plaine basse — Pitoa Sud');
+
+      // Contrôles
+      document.getElementById('toggle-flood-layer').addEventListener('click', function() {
+        floodActive = !floodActive;
+        if (!floodLayer) return;
+        if (floodActive) floodLayer.addTo(map); else map.removeLayer(floodLayer);
+      });
+
+      document.getElementById('toggle-ndvi-layer').addEventListener('click', function() {
+        ndviActive = !ndviActive;
+        if (!ndviLayer) return;
+        if (ndviActive) ndviLayer.addTo(map); else map.removeLayer(ndviLayer);
+      });
+
+      document.getElementById('recenter-map').addEventListener('click', function() {
+        map.setView([9.30, 13.40], 11);
+      });
     })();
   </script>
 </body>
