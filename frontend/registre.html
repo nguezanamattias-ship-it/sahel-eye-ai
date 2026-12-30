@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registre — SAHEL EYE AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'sky-accent':'#38bdf8','on-sky-accent':'#001e2c',
+          'level-info':'#10b981','on-level-info':'#052e16','level-info-container':'#064e3b','on-level-info-container':'#a7f3d0',
+          'level-vigilance':'#f59e0b','on-level-vigilance':'#1c1000','level-vigilance-container':'#451a03','on-level-vigilance-container':'#fde68a',
+          'level-high-risk':'#ef4444','on-level-high-risk':'#1c0505','level-high-risk-container':'#7f1d1d','on-level-high-risk-container':'#fecaca',
+          'level-insufficient':'#64748b','on-level-insufficient':'#ffffff','level-insufficient-container':'#334155','on-level-insufficient-container':'#e2e8f0',
+          'light-primary':'#00668a','light-on-primary':'#ffffff','light-primary-container':'#e3f3ff','light-on-primary-container':'#001e2c',
+          'light-surface':'#f8fafc','light-on-surface':'#0f172a','light-surface-container':'#ffffff','light-on-surface-container':'#0f172a',
+          'light-surface-container-high':'#f1f5f9','light-on-surface-container-high':'#0f172a','light-surface-variant':'#e2e8f0','light-on-surface-variant':'#334155',
+          'light-outline':'#64748b','light-outline-variant':'#cbd5e1',
+          'dark-primary':'#38bdf8','dark-on-primary':'#001e2c','dark-primary-container':'#00354a','dark-on-primary-container':'#c4e7ff',
+          'dark-surface':'#0f172a','dark-on-surface':'#f1f5f9','dark-surface-container':'#1e293b','dark-on-surface-container':'#f1f5f9',
+          'dark-surface-container-high':'#273549','dark-on-surface-container-high':'#f8fafc','dark-surface-variant':'#334155','dark-on-surface-variant':'#cbd5e1',
+          'dark-outline':'#64748b','dark-outline-variant':'#334155',
+        },
+        borderRadius: { 'sm':'4px','DEFAULT':'6px','md':'8px','lg':'12px','full':'9999px' },
+        spacing: { 'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'32px','page-margin':'16px' },
+        fontFamily: { 'display':['"Inter"','sans-serif'],'headline':['"Inter"','sans-serif'],'title':['"Inter"','sans-serif'],'body':['"Inter"','sans-serif'],'label':['"Inter"','sans-serif'],'mono':['"Source Code Pro"','monospace'] },
+        fontSize: {
+          'display-md':['28px',{lineHeight:'34px',letterSpacing:'-0.5px',fontWeight:'700'}],
+          'headline-lg':['22px',{lineHeight:'28px',letterSpacing:'-0.25px',fontWeight:'600'}],
+          'headline-md':['18px',{lineHeight:'24px',letterSpacing:'0px',fontWeight:'600'}],
+          'title-md':['15px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'600'}],
+          'body-md':['14px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'400'}],
+          'body-sm':['12px',{lineHeight:'18px',letterSpacing:'0px',fontWeight:'400'}],
+          'label-lg':['13px',{lineHeight:'18px',letterSpacing:'0.1px',fontWeight:'500'}],
+          'label-sm':['12px',{lineHeight:'16px',letterSpacing:'0.3px',fontWeight:'600'}],
+          'mono-sm':['12px',{lineHeight:'18px',letterSpacing:'0px',fontWeight:'500'}],
+        },
+        transitionDuration: { 'state-change':'120ms','panel-toggle':'200ms' },
+      }}
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block;width:1em;height:1em;line-height:1 !important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen flex flex-col">
+
+  <header class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center text-light-on-primary-container dark:text-dark-on-primary-container shrink-0">
+          <span class="material-symbols-outlined text-headline-md">satellite_alt</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-title text-title-md">SAHEL EYE AI</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span class="text-label-sm">ACIAI 2027 — Prototype MVP</span>
+            </span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nord Cameroun · Zone pilote de Garoua</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">schedule</span>
+          <span class="text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Mise à jour : 26/12/2026</span>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Basculer thème" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <span id="theme-icon" class="material-symbols-outlined text-headline-md">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg">
+    <div class="max-w-7xl mx-auto flex items-center gap-gutter-xs overflow-x-auto py-gutter-xs">
+      <a href="index.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">dashboard</span><span class="text-label-lg">Tableau de bord</span></a>
+      <a href="flood.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">flood</span><span class="text-label-lg">FLOOD AI</span></a>
+      <a href="drought.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">sunny_snowing</span><span class="text-label-lg">DROUGHT AI</span></a>
+      <a href="synthese.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">description</span><span class="text-label-lg">Synthèse</span></a>
+      <a href="signalement.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">add_location_alt</span><span class="text-label-lg">Signalement</span></a>
+      <a href="registre.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shrink-0"><span class="material-symbols-outlined text-body-md">history</span><span class="text-label-lg">Registre</span></a>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-gutter-lg flex flex-col gap-gutter-lg">
+    <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-md">Registre et traçabilité des analyses</h1>
+        <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Journal des exécutions reproductibles sur la zone pilote de Garoua</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Module</span>
+          <select id="filter-module" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs text-body-sm">
+            <option value="all">Tous les modules</option>
+            <option value="FLOOD">FLOOD AI</option>
+            <option value="DROUGHT">DROUGHT AI</option>
+            <option value="FUSION">Fusion</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Niveau de sortie</span>
+          <select id="filter-level" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs text-body-sm">
+            <option value="all">Tous les niveaux</option>
+            <option value="Information">Information</option>
+            <option value="Vigilance">Vigilance</option>
+            <option value="Données insuffisantes">Données insuffisantes</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <th class="p-gutter-md"><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Date</span></th>
+            <th class="p-gutter-md"><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Module</span></th>
+            <th class="p-gutter-md"><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Source & observations</span></th>
+            <th class="p-gutter-md"><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Niveau de sortie</span></th>
+            <th class="p-gutter-md"><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Version modèle</span></th>
+          </tr>
+        </thead>
+        <tbody id="registry-rows" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <tr data-module="FUSION" data-level="Vigilance">
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm tabular-nums">26/12/2026</span></td>
+            <td class="p-gutter-md"><span class="text-label-lg">Fusion</span></td>
+            <td class="p-gutter-md"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sentinel-1 + Sentinel-2 + CHIRPS v3 (Garoua)</span></td>
+            <td class="p-gutter-md"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance"><span class="material-symbols-outlined text-body-sm">warning</span><span class="text-label-sm">Vigilance</span></span></td>
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm">fusion-v0.1</span></td>
+          </tr>
+          <tr data-module="DROUGHT" data-level="Vigilance">
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm tabular-nums">26/12/2026</span></td>
+            <td class="p-gutter-md"><span class="text-label-lg">DROUGHT AI</span></td>
+            <td class="p-gutter-md"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sentinel-2 (NDVI 0,267 · 13,6M px) + CHIRPS 42,52 mm</span></td>
+            <td class="p-gutter-md"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance"><span class="material-symbols-outlined text-body-sm">warning</span><span class="text-label-sm">Vigilance</span></span></td>
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm">drought-rules-v0.1</span></td>
+          </tr>
+          <tr data-module="DROUGHT" data-level="Données insuffisantes">
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm tabular-nums">26/12/2026</span></td>
+            <td class="p-gutter-md"><span class="text-label-lg">DROUGHT AI (SPI)</span></td>
+            <td class="p-gutter-md"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CHIRPS v3 (5 mois déc → avr &lt; 6 mois requis)</span></td>
+            <td class="p-gutter-md"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-level-insufficient-container text-on-level-insufficient-container border border-level-insufficient"><span class="material-symbols-outlined text-body-sm">help</span><span class="text-label-sm">Données insuffisantes</span></span></td>
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm">spi-guard-v0.1</span></td>
+          </tr>
+          <tr data-module="FLOOD" data-level="Vigilance">
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm tabular-nums">25/12/2026</span></td>
+            <td class="p-gutter-md"><span class="text-label-lg">FLOOD AI</span></td>
+            <td class="p-gutter-md"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sentinel-1 RTC (62 507 px eau · 0,88 % · -17 dB)</span></td>
+            <td class="p-gutter-md"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance"><span class="material-symbols-outlined text-body-sm">warning</span><span class="text-label-sm">Vigilance</span></span></td>
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm">rf-flood-v0.1</span></td>
+          </tr>
+          <tr data-module="FLOOD" data-level="Information">
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm tabular-nums">19/12/2026</span></td>
+            <td class="p-gutter-md"><span class="text-label-lg">FLOOD AI (Réf.)</span></td>
+            <td class="p-gutter-md"><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sentinel-1 RTC (scène de référence saisonnière)</span></td>
+            <td class="p-gutter-md"><span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-level-info-container text-on-level-info-container border border-level-info"><span class="material-symbols-outlined text-body-sm">check_circle</span><span class="text-label-sm">Information</span></span></td>
+            <td class="p-gutter-md"><span class="font-mono text-mono-sm">rf-flood-v0.1</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm text-on-level-vigilance-container bg-level-vigilance-container px-gutter-md py-gutter-xs rounded-md border border-level-vigilance">
+        <span class="material-symbols-outlined text-body-md">info</span>
+        <span class="text-label-sm">Prototype — résultats non validés terrain</span>
+      </div>
+      <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SAHEL EYE AI · Registre de traçabilité</span>
+    </div>
+  </footer>
+
+  <script src="assets/theme.js"></script>
+  <script>
+    (function() {
+      var modFilter = document.getElementById('filter-module');
+      var lvlFilter = document.getElementById('filter-level');
+      var rows = document.querySelectorAll('#registry-rows tr');
+      function applyFilters() {
+        var m = modFilter.value, l = lvlFilter.value;
+        rows.forEach(function(row) {
+          var matchM = m === 'all' || row.getAttribute('data-module') === m;
+          var matchL = l === 'all' || row.getAttribute('data-level') === l;
+          row.hidden = !(matchM && matchL);
+        });
+      }
+      modFilter.addEventListener('change', applyFilters);
+      lvlFilter.addEventListener('change', applyFilters);
+    })();
+  </script>
+</body>
+</html>

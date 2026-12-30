@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — SAHEL EYE AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'sky-accent': '#38bdf8', 'on-sky-accent': '#001e2c',
+          'level-info': '#10b981', 'on-level-info': '#052e16',
+          'level-info-container': '#064e3b', 'on-level-info-container': '#a7f3d0',
+          'level-vigilance': '#f59e0b', 'on-level-vigilance': '#1c1000',
+          'level-vigilance-container': '#451a03', 'on-level-vigilance-container': '#fde68a',
+          'level-high-risk': '#ef4444', 'on-level-high-risk': '#1c0505',
+          'level-high-risk-container': '#7f1d1d', 'on-level-high-risk-container': '#fecaca',
+          'level-insufficient': '#64748b', 'on-level-insufficient': '#ffffff',
+          'level-insufficient-container': '#334155', 'on-level-insufficient-container': '#e2e8f0',
+          'light-primary': '#00668a', 'light-on-primary': '#ffffff',
+          'light-primary-container': '#e3f3ff', 'light-on-primary-container': '#001e2c',
+          'light-surface': '#f8fafc', 'light-on-surface': '#0f172a',
+          'light-surface-container': '#ffffff', 'light-on-surface-container': '#0f172a',
+          'light-surface-container-high': '#f1f5f9', 'light-on-surface-container-high': '#0f172a',
+          'light-surface-variant': '#e2e8f0', 'light-on-surface-variant': '#334155',
+          'light-outline': '#64748b', 'light-outline-variant': '#cbd5e1',
+          'dark-primary': '#38bdf8', 'dark-on-primary': '#001e2c',
+          'dark-primary-container': '#00354a', 'dark-on-primary-container': '#c4e7ff',
+          'dark-surface': '#0f172a', 'dark-on-surface': '#f1f5f9',
+          'dark-surface-container': '#1e293b', 'dark-on-surface-container': '#f1f5f9',
+          'dark-surface-container-high': '#273549', 'dark-on-surface-container-high': '#f8fafc',
+          'dark-surface-variant': '#334155', 'dark-on-surface-variant': '#cbd5e1',
+          'dark-outline': '#64748b', 'dark-outline-variant': '#334155',
+        },
+        borderRadius: { 'sm':'4px','DEFAULT':'6px','md':'8px','lg':'12px','full':'9999px' },
+        spacing: { 'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'32px','page-margin':'16px' },
+        fontFamily: { 'display':['"Inter"','sans-serif'],'headline':['"Inter"','sans-serif'],'title':['"Inter"','sans-serif'],'body':['"Inter"','sans-serif'],'label':['"Inter"','sans-serif'],'mono':['"Source Code Pro"','monospace'] },
+        fontSize: {
+          'display-md':['28px',{lineHeight:'34px',letterSpacing:'-0.5px',fontWeight:'700'}],
+          'headline-lg':['22px',{lineHeight:'28px',letterSpacing:'-0.25px',fontWeight:'600'}],
+          'headline-md':['18px',{lineHeight:'24px',letterSpacing:'0px',fontWeight:'600'}],
+          'title-md':['15px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'600'}],
+          'body-md':['14px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'400'}],
+          'body-sm':['12px',{lineHeight:'18px',letterSpacing:'0px',fontWeight:'400'}],
+          'label-lg':['13px',{lineHeight:'18px',letterSpacing:'0.1px',fontWeight:'500'}],
+          'label-sm':['12px',{lineHeight:'16px',letterSpacing:'0.3px',fontWeight:'600'}],
+          'mono-sm':['12px',{lineHeight:'18px',letterSpacing:'0px',fontWeight:'500'}],
+        },
+        transitionDuration: { 'state-change':'120ms','panel-toggle':'200ms' },
+      }}
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+  <style>
+    .material-symbols-outlined { display:inline-block;width:1em;height:1em;line-height:1 !important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle; }
+    [hidden] { display: none !important; }
+    .leaflet-container { background: #0f172a; font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen flex flex-col">
+
+  <header class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center text-light-on-primary-container dark:text-dark-on-primary-container shrink-0">
+          <span class="material-symbols-outlined text-headline-md">satellite_alt</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-title text-title-md">SAHEL EYE AI</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span class="text-label-sm">ACIAI 2027 — Prototype MVP</span>
+            </span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nord Cameroun · Zone pilote de Garoua</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">schedule</span>
+          <span class="text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Mise à jour : 26/12/2026</span>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Basculer thème" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <span id="theme-icon" class="material-symbols-outlined text-headline-md">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg">
+    <div class="max-w-7xl mx-auto flex items-center gap-gutter-xs overflow-x-auto py-gutter-xs">
+      <a href="index.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shrink-0">
+        <span class="material-symbols-outlined text-body-md">dashboard</span>
+        <span class="text-label-lg">Tableau de bord</span>
+      </a>
+      <a href="flood.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+        <span class="material-symbols-outlined text-body-md">flood</span>
+        <span class="text-label-lg">FLOOD AI</span>
+      </a>
+      <a href="drought.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+        <span class="material-symbols-outlined text-body-md">sunny_snowing</span>
+        <span class="text-label-lg">DROUGHT AI</span>
+      </a>
+      <a href="synthese.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+        <span class="material-symbols-outlined text-body-md">description</span>
+        <span class="text-label-lg">Synthèse</span>
+      </a>
+      <a href="signalement.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+        <span class="material-symbols-outlined text-body-md">add_location_alt</span>
+        <span class="text-label-lg">Signalement</span>
+      </a>
+      <a href="registre.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+        <span class="material-symbols-outlined text-body-md">history</span>
+        <span class="text-label-lg">Registre</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <section class="lg:col-span-8 flex flex-col gap-gutter-md">
+      <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md">Carte de surveillance — Garoua</h1>
+            <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Centre 9.30° N, 13.40° E · bbox [13.20, 9.10, 13.60, 9.50]</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="toggle-flood-layer" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary dark:border-dark-primary">
+              <span class="material-symbols-outlined text-body-md">water</span>
+              <span class="text-label-sm">Eau détectée (0,88 %)</span>
+            </button>
+            <button id="toggle-ndvi-layer" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="material-symbols-outlined text-body-md">eco</span>
+              <span class="text-label-sm">NDVI (0,267)</span>
+            </button>
+            <button id="recenter-map" type="button" aria-label="Recentrer" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="material-symbols-outlined text-body-md">my_location</span>
+            </button>
+          </div>
+        </div>
+        <div class="relative w-full h-[460px] lg:h-[580px]">
+          <div id="garoua-map" class="w-full h-full z-0"></div>
+          <div class="absolute bottom-3 left-3 z-[400] rounded-md bg-light-surface-container/95 dark:bg-dark-surface-container/95 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs max-w-xs">
+            <span class="text-label-sm">Légende cartographique</span>
+            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm border-2 border-sky-accent inline-block"></span><span class="text-body-sm">Emprise pilote Garoua (bbox)</span></div>
+            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm bg-sky-accent/60 border border-sky-accent inline-block"></span><span class="text-body-sm">Eau détectée S1 (-17 dB)</span></div>
+            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-full bg-level-vigilance inline-block"></span><span class="text-body-sm">Zone à vérifier sur le terrain</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <a href="flood.html" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md">Module FLOOD AI</span>
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">arrow_forward</span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sentinel-1 RTC (25/12/2026) · 62 507 px d'eau · Random Forest v0.1</span>
+        </a>
+        <a href="drought.html" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md">Module DROUGHT AI</span>
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">arrow_forward</span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sentinel-2 NDVI 0,267 (26/12/2026) · CHIRPS 42,52 mm · SPI N/C</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md">Sortie du moteur de fusion</h2>
+          <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance">
+            <span class="material-symbols-outlined text-body-md">warning</span>
+            <span class="text-label-sm">Vigilance</span>
+          </span>
+        </header>
+        <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Un ou plusieurs indicateurs nécessitent une vérification des données ou du terrain. Aucune prédiction garantie.</p>
+        <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-level-info"></span><span class="text-body-sm">Information</span></div>
+          <div class="flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-level-vigilance"></span><span class="text-body-sm">Vigilance (actif)</span></div>
+          <div class="flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-level-high-risk"></span><span class="text-body-sm">Risque élevé estimé</span></div>
+          <div class="flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-level-insufficient"></span><span class="text-body-sm">Données insuffisantes</span></div>
+        </div>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md">Facteurs observés</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="text-label-lg">Surface d'eau (S1 RTC)</span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">25/12/2026 · 62 507 px · VV -17 dB</span>
+            </div>
+            <span class="font-headline text-headline-md tabular-nums text-light-primary dark:text-dark-primary">0,88 %</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="text-label-lg">NDVI moyen (Sentinel-2)</span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">26/12/2026 · 13,6M px valides</span>
+            </div>
+            <span class="font-headline text-headline-md tabular-nums">0,267</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="text-label-lg">Pluie cumulée (CHIRPS v3)</span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">5 mois (déc → avr) · SPI non calculé</span>
+            </div>
+            <span class="font-headline text-headline-md tabular-nums">42,52 mm</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md">Niveau de confiance</h2>
+          <span class="px-gutter-sm py-0.5 rounded-md bg-level-vigilance-container text-on-level-vigilance-container"><span class="text-label-sm">Moyenne</span></span>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Couverture satellitaire récente disponible, mais évaluation basée sur des pseudo-labels sans vérité terrain locale.</p>
+      </article>
+
+      <div role="alert" class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance">
+        <span class="material-symbols-outlined text-headline-md shrink-0 mt-0.5">science</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="text-label-lg">Limites connues</span>
+          <ul class="list-disc pl-4 flex flex-col gap-gutter-xs">
+            <li class="text-body-sm">Pseudo-labels uniquement, aucune vérité terrain validée.</li>
+            <li class="text-body-sm">Seuils radar (-17 dB) non calibrés localement.</li>
+            <li class="text-body-sm">Mois CHIRPS futurs non publiés (SPI &lt; 6 mois non calculé).</li>
+          </ul>
+        </div>
+      </div>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md">Actions de vérification recommandées</h2>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary mt-0.5 shrink-0">check_box_outline_blank</span><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vérifier les berges de la Bénoué (Garoua Est) pour distinguer crue et sol humide.</span></li>
+          <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary mt-0.5 shrink-0">check_box_outline_blank</span><span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Croiser le NDVI (0,267) avec le calendrier cultural local avant toute interprétation.</span></li>
+        </ul>
+        <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="signalement.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-body-md">add_location_alt</span>
+            <span class="text-label-lg">Signaler un indice</span>
+          </a>
+          <a href="synthese.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="text-label-lg">Fiche synthèse</span>
+          </a>
+        </footer>
+      </article>
+    </aside>
+  </main>
+
+  <footer class="bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm text-on-level-vigilance-container bg-level-vigilance-container px-gutter-md py-gutter-xs rounded-md border border-level-vigilance">
+        <span class="material-symbols-outlined text-body-md">info</span>
+        <span class="text-label-sm">Prototype — résultats non validés terrain</span>
+      </div>
+      <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SAHEL EYE AI · ACIAI 2027 · Sources : Sentinel-1, Sentinel-2, CHIRPS v3, OSM</span>
+    </div>
+  </footer>
+
+  <script src="assets/theme.js"></script>
+  <script>
+    (function() {
+      var mapSec = document.getElementById('tab-map');
+      var panelSec = document.getElementById('tab-panel');
+      if (typeof L !== 'undefined') {
+        var map = L.map('garoua-map', { zoomControl: true }).setView([9.30, 13.40], 11);
+        window._garouaMap = map;
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }).addTo(map);
+        L.rectangle([[9.10, 13.20], [9.50, 13.60]], { color: '#38bdf8', weight: 2, dashArray: '6, 4', fillOpacity: 0.04 }).addTo(map).bindPopup('<strong>Zone pilote Garoua</strong><br>bbox [13.20, 9.10, 13.60, 9.50]');
+        var floodLayer = L.layerGroup([
+          L.polygon([[9.285, 13.33], [9.298, 13.38], [9.305, 13.43], [9.292, 13.44], [9.280, 13.39]], { color: '#38bdf8', weight: 1.5, fillColor: '#38bdf8', fillOpacity: 0.45 }).bindPopup('Eau détectée (S1 RTC -17 dB) · Secteur Bénoué'),
+          L.circle([9.382, 13.495], { radius: 1800, color: '#38bdf8', weight: 1.5, fillColor: '#38bdf8', fillOpacity: 0.35 }).bindPopup('Surface humide / eau détectée · Plaine Pitoa')
+        ]).addTo(map);
+        var ndviLayer = L.layerGroup([
+          L.rectangle([[9.16, 13.24], [9.26, 13.38]], { color: '#f59e0b', weight: 1, fillColor: '#f59e0b', fillOpacity: 0.22 }).bindPopup('NDVI moyen zone : 0,267 (26/12/2026)')
+        ]);
+        L.circleMarker([9.295, 13.418], { radius: 7, color: '#1c1000', weight: 2, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(map).bindPopup('<strong>Point à vérifier #1</strong><br>Berges Bénoué — Garoua Est');
+        L.circleMarker([9.382, 13.495], { radius: 7, color: '#1c1000', weight: 2, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(map).bindPopup('<strong>Point à vérifier #2</strong><br>Plaine basse — Pitoa Sud');
+        var floodActive = true, ndviActive = false;
+        document.getElementById('toggle-flood-layer').addEventListener('click', function() {
+          floodActive = !floodActive;
+          if (floodActive) floodLayer.addTo(map); else map.removeLayer(floodLayer);
+        });
+        document.getElementById('toggle-ndvi-layer').addEventListener('click', function() {
+          ndviActive = !ndviActive;
+          if (ndviActive) ndviLayer.addTo(map); else map.removeLayer(ndviLayer);
+        });
+        document.getElementById('recenter-map').addEventListener('click', function() { map.setView([9.30, 13.40], 11); });
+      }
+    })();
+  </script>
+</body>
+</html>

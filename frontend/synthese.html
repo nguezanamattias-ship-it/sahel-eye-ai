@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche de synthèse — SAHEL EYE AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'sky-accent':'#38bdf8','on-sky-accent':'#001e2c',
+          'level-info':'#10b981','on-level-info':'#052e16','level-info-container':'#064e3b','on-level-info-container':'#a7f3d0',
+          'level-vigilance':'#f59e0b','on-level-vigilance':'#1c1000','level-vigilance-container':'#451a03','on-level-vigilance-container':'#fde68a',
+          'level-high-risk':'#ef4444','on-level-high-risk':'#1c0505','level-high-risk-container':'#7f1d1d','on-level-high-risk-container':'#fecaca',
+          'level-insufficient':'#64748b','on-level-insufficient':'#ffffff','level-insufficient-container':'#334155','on-level-insufficient-container':'#e2e8f0',
+          'light-primary':'#00668a','light-on-primary':'#ffffff','light-primary-container':'#e3f3ff','light-on-primary-container':'#001e2c',
+          'light-surface':'#f8fafc','light-on-surface':'#0f172a','light-surface-container':'#ffffff','light-on-surface-container':'#0f172a',
+          'light-surface-container-high':'#f1f5f9','light-on-surface-container-high':'#0f172a','light-surface-variant':'#e2e8f0','light-on-surface-variant':'#334155',
+          'light-outline':'#64748b','light-outline-variant':'#cbd5e1',
+          'dark-primary':'#38bdf8','dark-on-primary':'#001e2c','dark-primary-container':'#00354a','dark-on-primary-container':'#c4e7ff',
+          'dark-surface':'#0f172a','dark-on-surface':'#f1f5f9','dark-surface-container':'#1e293b','dark-on-surface-container':'#f1f5f9',
+          'dark-surface-container-high':'#273549','dark-on-surface-container-high':'#f8fafc','dark-surface-variant':'#334155','dark-on-surface-variant':'#cbd5e1',
+          'dark-outline':'#64748b','dark-outline-variant':'#334155',
+        },
+        borderRadius: { 'sm':'4px','DEFAULT':'6px','md':'8px','lg':'12px','full':'9999px' },
+        spacing: { 'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'32px','page-margin':'16px' },
+        fontFamily: { 'display':['"Inter"','sans-serif'],'headline':['"Inter"','sans-serif'],'title':['"Inter"','sans-serif'],'body':['"Inter"','sans-serif'],'label':['"Inter"','sans-serif'],'mono':['"Source Code Pro"','monospace'] },
+        fontSize: {
+          'display-md':['28px',{lineHeight:'34px',letterSpacing:'-0.5px',fontWeight:'700'}],
+          'headline-lg':['22px',{lineHeight:'28px',letterSpacing:'-0.25px',fontWeight:'600'}],
+          'headline-md':['18px',{lineHeight:'24px',letterSpacing:'0px',fontWeight:'600'}],
+          'title-md':['15px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'600'}],
+          'body-md':['14px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'400'}],
+          'body-sm':['12px',{lineHeight:'18px',letterSpacing:'0px',fontWeight:'400'}],
+          'label-lg':['13px',{lineHeight:'18px',letterSpacing:'0.1px',fontWeight:'500'}],
+          'label-sm':['12px',{lineHeight:'16px',letterSpacing:'0.3px',fontWeight:'600'}],
+          'mono-sm':['12px',{lineHeight:'18px',letterSpacing:'0px',fontWeight:'500'}],
+        },
+        transitionDuration: { 'state-change':'120ms','panel-toggle':'200ms' },
+      }}
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block;width:1em;height:1em;line-height:1 !important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen flex flex-col">
+
+  <header class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center text-light-on-primary-container dark:text-dark-on-primary-container shrink-0">
+          <span class="material-symbols-outlined text-headline-md">satellite_alt</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-title text-title-md">SAHEL EYE AI</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span class="text-label-sm">ACIAI 2027 — Prototype MVP</span>
+            </span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nord Cameroun · Zone pilote de Garoua</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">schedule</span>
+          <span class="text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Mise à jour : 26/12/2026</span>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Basculer thème" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <span id="theme-icon" class="material-symbols-outlined text-headline-md">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg">
+    <div class="max-w-7xl mx-auto flex items-center gap-gutter-xs overflow-x-auto py-gutter-xs">
+      <a href="index.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">dashboard</span><span class="text-label-lg">Tableau de bord</span></a>
+      <a href="flood.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">flood</span><span class="text-label-lg">FLOOD AI</span></a>
+      <a href="drought.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">sunny_snowing</span><span class="text-label-lg">DROUGHT AI</span></a>
+      <a href="synthese.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shrink-0"><span class="material-symbols-outlined text-body-md">description</span><span class="text-label-lg">Synthèse</span></a>
+      <a href="signalement.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">add_location_alt</span><span class="text-label-lg">Signalement</span></a>
+      <a href="registre.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"><span class="material-symbols-outlined text-body-md">history</span><span class="text-label-lg">Registre</span></a>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto p-gutter-lg flex flex-col gap-gutter-lg">
+    <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg">Fiche de synthèse territoriale — Garoua</h1>
+          <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance">
+            <span class="material-symbols-outlined text-body-md">warning</span>
+            <span class="text-label-sm">Vigilance</span>
+          </span>
+        </div>
+        <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rapport structuré des 7 éléments obligatoires de traçabilité (§8 du dossier technique)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button id="export-pdf" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"><span class="material-symbols-outlined text-body-md">picture_as_pdf</span><span class="text-label-lg">Exporter PDF</span></button>
+        <button id="export-csv" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant"><span class="material-symbols-outlined text-body-md">table_view</span><span class="text-label-lg">Exporter CSV</span></button>
+      </div>
+    </div>
+
+    <div id="export-status" hidden role="status" class="p-gutter-md rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary dark:border-dark-primary">
+      <span id="export-status-text" class="text-body-sm"></span>
+    </div>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">1. Facteurs observés</h2>
+        <ul class="list-disc pl-4 flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <li class="text-body-sm">FLOOD AI : 62 507 pixels d'eau (0,88 %), seuil VV -17 dB (Sentinel-1 RTC).</li>
+          <li class="text-body-sm">DROUGHT AI : NDVI moyen 0,267 sur 13,6M pixels valides (Sentinel-2).</li>
+          <li class="text-body-sm">Pluviométrie CHIRPS v3 : cumul de 42,52 mm sur 5 mois (déc → avr).</li>
+        </ul>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">2. Données manquantes</h2>
+        <ul class="list-disc pl-4 flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <li class="text-body-sm">Indice SPI non calculé (moins de 6 mois de données continues).</li>
+          <li class="text-body-sm">Mois CHIRPS futurs non encore publiés.</li>
+          <li class="text-body-sm">Absence d'observations terrain vérifiées et de stations locales.</li>
+        </ul>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">3. Période analysée</h2>
+        <dl class="flex flex-col gap-gutter-xs">
+          <div class="flex justify-between gap-gutter-sm"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sentinel-1 RTC (split)</dt><dd class="font-mono text-mono-sm tabular-nums">19/12/2026 → 25/12/2026</dd></div>
+          <div class="flex justify-between gap-gutter-sm"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sentinel-2 (NDVI)</dt><dd class="font-mono text-mono-sm tabular-nums">26/12/2026</dd></div>
+          <div class="flex justify-between gap-gutter-sm"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CHIRPS v3 (pluies)</dt><dd class="font-mono text-mono-sm">5 mois (déc → avr)</dd></div>
+        </dl>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">4. Échelle spatiale</h2>
+        <dl class="flex flex-col gap-gutter-xs">
+          <div class="flex justify-between gap-gutter-sm"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Zone pilote</dt><dd class="font-mono text-mono-sm">Garoua (9.30° N, 13.40° E)</dd></div>
+          <div class="flex justify-between gap-gutter-sm"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Emprise bbox</dt><dd class="font-mono text-mono-sm tabular-nums">[13.20, 9.10, 13.60, 9.50]</dd></div>
+          <div class="flex justify-between gap-gutter-sm"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Résolutions natives</dt><dd class="font-mono text-mono-sm">10 m (S1/S2) · ~5 km (CHIRPS)</dd></div>
+        </dl>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md">5. Niveau de confiance</h2>
+          <span class="px-gutter-sm py-0.5 rounded-md bg-level-vigilance-container text-on-level-vigilance-container"><span class="text-label-sm">Moyenne</span></span>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Les métriques Random Forest v0.1 (F1 = 0,9921) reflètent l'accord sur des pseudo-labels radar et non une précision terrain validée.</p>
+      </article>
+
+      <article class="rounded-lg bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">6. Limites connues</h2>
+        <p class="text-body-sm">Pseudo-labels uniquement, pas de vérité terrain, seuils (-17 dB) non validés, biais saisonnier du NDVI en décembre, mois CHIRPS futurs non publiés.</p>
+      </article>
+
+      <article class="md:col-span-2 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">7. Action de vérification recommandée</h2>
+        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Mandater une vérification locale sur les berges de la Bénoué (Garoua Est) et croiser l'indice NDVI (0,267) avec le calendrier cultural avant toute communication opérationnelle.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm text-on-level-vigilance-container bg-level-vigilance-container px-gutter-md py-gutter-xs rounded-md border border-level-vigilance">
+        <span class="material-symbols-outlined text-body-md">info</span>
+        <span class="text-label-sm">Prototype — résultats non validés terrain</span>
+      </div>
+      <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SAHEL EYE AI · Rapport de synthèse ACIAI 2027</span>
+    </div>
+  </footer>
+
+  <script src="assets/theme.js"></script>
+  <script>
+    (function() {
+      var statusBox = document.getElementById('export-status');
+      var statusText = document.getElementById('export-status-text');
+      document.getElementById('export-pdf').addEventListener('click', function() {
+        statusBox.hidden = false;
+        statusText.textContent = 'Export PDF simulé. Dans le MVP final, cet export sera connecté aux fichiers data/outputs/fiche_synthese.txt et rapport_random_forest_flood.txt.';
+      });
+      document.getElementById('export-csv').addEventListener('click', function() {
+        statusBox.hidden = false;
+        statusText.textContent = 'Export CSV simulé. Dans le MVP final, cet export sera connecté aux fichiers de résultats pour produire un CSV structuré des 7 éléments.';
+      });
+    })();
+  </script>
+</body>
+</html>
