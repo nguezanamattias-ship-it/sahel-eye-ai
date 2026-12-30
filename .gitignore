@@ -1,0 +1,59 @@
+# ===== DONNÉES — JAMAIS VERSIONNÉES =====
+data/
+*.tif
+*.tiff
+*.geotiff
+*.cog
+*.h5
+*.hdf
+*.nc
+*.shp
+*.shx
+*.dbf
+*.prj
+*.gpkg
+*.kml
+*.kmz
+
+# ===== MODÈLES ENTRAÎNÉS =====
+models/
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# ===== ENVIRONNEMENTS PYTHON =====
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ===== NOTEBOOKS =====
+.ipynb_checkpoints/
+
+# ===== SECRETS =====
+.env
+.env.local
+*.local
+config.local.json
+secrets/
+
+# ===== IDE ET OS =====
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ===== LOGS =====
+*.log
+logs/
+
+# ===== NODE / FRONTEND =====
+node_modules/
+frontend/build/
+frontend/dist/
