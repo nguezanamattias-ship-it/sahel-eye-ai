@@ -100,24 +100,25 @@
       <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
         <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
           <div>
-            <h1 class="font-headline text-headline-md">FLOOD AI — Eau détectée (Sentinel-1 RTC)</h1>
-            <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">62 507 pixels classés eau (0,88 %) · Seuil VV -17 dB</span>
+            <h1 class="font-headline text-headline-md">FLOOD AI — Susceptibilité (Random Forest)</h1>
+            <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">5 variables (VV, VH, altitude, pente, distance hydro) · 62 507 px d'eau</span>
           </div>
           <div class="flex items-center gap-gutter-xs">
-            <button id="btn-scene-recent" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
-              <span class="text-label-sm">25/12/2026</span>
+            <button id="btn-scene-susc" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="text-label-sm">Susceptibilité RF</span>
             </button>
-            <button id="btn-scene-ref" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="text-label-sm">Réf. 19/12/2026</span>
+            <button id="btn-scene-eau" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="text-label-sm">Eau détectée (-17 dB)</span>
             </button>
           </div>
         </div>
         <div class="relative w-full h-[420px] lg:h-[460px]">
           <div id="flood-map" class="w-full h-full z-0"></div>
           <div class="absolute bottom-3 left-3 z-[400] rounded-md bg-light-surface-container/95 dark:bg-dark-surface-container/95 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="text-label-sm">Distinction produit (§6.2)</span>
-            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm bg-sky-accent/70 border border-sky-accent inline-block"></span><span class="text-body-sm">Eau détectée (≠ inondation confirmée)</span></div>
-            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-full bg-level-vigilance inline-block"></span><span class="text-body-sm">Zone à vérifier sur le terrain</span></div>
+            <span class="text-label-sm">Légende susceptibilité</span>
+            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm bg-level-info inline-block"></span><span class="text-body-sm">Faible (&lt; 0,33)</span></div>
+            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm bg-level-vigilance inline-block"></span><span class="text-body-sm">Moyenne (0,33 – 0,66)</span></div>
+            <div class="flex items-center gap-gutter-sm"><span class="w-3 h-3 rounded-sm bg-level-high-risk inline-block"></span><span class="text-body-sm">Élevée (≥ 0,66)</span></div>
           </div>
         </div>
       </div>
@@ -133,7 +134,7 @@
           <div class="p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high flex flex-wrap items-center justify-between gap-gutter-sm">
             <div>
               <span class="text-label-lg block">1. Berges de la Bénoué — Garoua Est</span>
-              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">9.295° N, 13.418° E · Eau détectée (-17 dB)</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">9.295° N, 13.418° E · Susceptibilité élevée</span>
             </div>
             <button type="button" data-focus-lat="9.295" data-focus-lon="13.418" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
               <span class="text-label-sm">Centrer</span>
@@ -172,17 +173,17 @@
         <dl class="grid grid-cols-2 gap-gutter-md">
           <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Date de scène</dt><dd class="font-mono text-mono-sm tabular-nums">25/12/2026</dd></div>
           <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Source</dt><dd class="font-mono text-mono-sm">Sentinel-1 RTC</dd></div>
-          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Résolution spatiale</dt><dd class="font-mono text-mono-sm tabular-nums">10 m (SAR VV)</dd></div>
-          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Seuil utilisé</dt><dd class="font-mono text-mono-sm tabular-nums">-17 dB (VV)</dd></div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Résolution</dt><dd class="font-mono text-mono-sm tabular-nums">10 m × 20 (sous-éch.)</dd></div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Variables</dt><dd class="font-mono text-mono-sm">VV, VH, alt, pente, dist.</dd></div>
           <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pixels classés eau</dt><dd class="font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">62 507 px (0,88 %)</dd></div>
-          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Version modèle</dt><dd class="font-mono text-mono-sm">RF FLOOD v0.1</dd></div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"><dt class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Version modèle</dt><dd class="font-mono text-mono-sm">RF FLOOD v0.2</dd></div>
         </dl>
       </article>
 
       <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
         <header class="flex items-center justify-between gap-gutter-sm">
-          <h2 class="font-title text-title-md">Modèle Random Forest v0.1</h2>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Split 19/12 → 25/12</span>
+          <h2 class="font-title text-title-md">Modèle Random Forest v0.2</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">5 variables</span>
         </header>
         <div class="grid grid-cols-3 gap-gutter-sm">
           <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-center"><span class="text-body-sm block text-light-on-surface-variant dark:text-dark-on-surface-variant">Précision</span><span class="font-headline text-headline-md tabular-nums">0,9890</span></div>
@@ -190,17 +191,18 @@
           <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-center"><span class="text-body-sm block text-light-on-surface-variant dark:text-dark-on-surface-variant">F1-score</span><span class="font-headline text-headline-md tabular-nums text-light-primary dark:text-dark-primary">0,9921</span></div>
         </div>
         <div class="flex flex-col gap-gutter-xs">
-          <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Matrice de confusion (test sur pseudo-labels)</span>
-          <div class="grid grid-cols-2 gap-gutter-xs">
-            <div class="p-gutter-sm rounded-md bg-level-info-container text-on-level-info-container text-center"><span class="text-label-sm block">Vrais Positifs (Eau)</span><span class="font-mono text-mono-sm tabular-nums">99,54 %</span></div>
-            <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-center border border-light-outline-variant dark:border-dark-outline-variant"><span class="text-label-sm block">Faux Positifs</span><span class="font-mono text-mono-sm tabular-nums">1,10 %</span></div>
-            <div class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-center border border-light-outline-variant dark:border-dark-outline-variant"><span class="text-label-sm block">Faux Négatifs</span><span class="font-mono text-mono-sm tabular-nums">0,46 %</span></div>
-            <div class="p-gutter-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-center"><span class="text-label-sm block">Vrais Négatifs</span><span class="font-mono text-mono-sm tabular-nums">98,90 %</span></div>
-          </div>
+          <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Variables du modèle</span>
+          <ul class="list-disc pl-4 flex flex-col gap-gutter-xs">
+            <li class="text-body-sm">VV (dB) — rétrodiffusion radar</li>
+            <li class="text-body-sm">VH (dB) — rétrodiffusion croisée</li>
+            <li class="text-body-sm">Altitude (SRTM) — m</li>
+            <li class="text-body-sm">Pente (SRTM) — degrés</li>
+            <li class="text-body-sm">Distance hydrographique (OSM) — km</li>
+          </ul>
         </div>
         <div role="alert" class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-level-vigilance-container text-on-level-vigilance-container border border-level-vigilance">
           <span class="material-symbols-outlined text-body-md shrink-0 mt-0.5">warning</span>
-          <span class="text-body-sm">Limites : scores calculés sur pseudo-labels radar (-17 dB), sans vérité terrain. Les eaux sous couvert végétal, sols humides et surfaces lisses peuvent générer des confusions.</span>
+          <span class="text-body-sm">Limites : pseudo-labels issus du seuillage VV (-17 dB), sans vérité terrain. La carte de susceptibilité est une probabilité relative, pas une prédiction d'inondation.</span>
         </div>
       </article>
     </aside>
@@ -212,7 +214,7 @@
         <span class="material-symbols-outlined text-body-md">info</span>
         <span class="text-label-sm">Prototype — résultats non validés terrain</span>
       </div>
-      <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SAHEL EYE AI · FLOOD AI · Sentinel-1 RTC</span>
+      <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SAHEL EYE AI · FLOOD AI · Sentinel-1 RTC + SRTM + OSM</span>
     </div>
   </footer>
 
@@ -221,10 +223,8 @@
     (function() {
       if (typeof L === 'undefined') return;
 
-      // Zoom 13 centré sur le fleuve Bénoué (Garoua Est) où l'eau est concentrée
-      var map = L.map('flood-map').setView([9.28, 13.38], 13);
+      var map = L.map('flood-map').setView([9.30, 13.40], 11);
 
-      // Fond SATELLITE Esri
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics',
         maxZoom: 18
@@ -235,17 +235,25 @@
         color: '#38bdf8', weight: 2, dashArray: '6, 4', fillOpacity: 0.03
       }).addTo(map);
 
-      var recentWater = null;
+      var suscLayer = null;
+      var waterLayer = null;
 
       fetch('assets/layers/bounds.json')
         .then(function(r) { return r.json(); })
         .then(function(bounds) {
           if (bounds.water) {
             var wb = [[bounds.water[0], bounds.water[1]], [bounds.water[2], bounds.water[3]]];
-            recentWater = L.imageOverlay('assets/layers/water_layer.png', wb, {
-              opacity: 1.0,
-              attribution: 'SAHEL EYE AI · Sentinel-1 RTC'
-            }).addTo(map);
+            waterLayer = L.imageOverlay('assets/layers/water_layer.png', wb, { opacity: 0.95 });
+          }
+          if (bounds.susceptibility) {
+            var sb = [[bounds.susceptibility[0], bounds.susceptibility[1]], [bounds.susceptibility[2], bounds.susceptibility[3]]];
+            suscLayer = L.imageOverlay('assets/layers/susceptibility_flood.png', sb, {
+              opacity: 0.85,
+              attribution: 'SAHEL EYE AI · Susceptibilité RF'
+            });
+            suscLayer.addTo(map);
+          } else if (waterLayer) {
+            waterLayer.addTo(map);
           }
         })
         .catch(function(e) { console.warn('bounds.json non trouvé :', e); });
@@ -266,11 +274,13 @@
         });
       });
 
-      document.getElementById('btn-scene-recent').addEventListener('click', function() {
-        if (recentWater && !map.hasLayer(recentWater)) recentWater.addTo(map);
+      document.getElementById('btn-scene-susc').addEventListener('click', function() {
+        if (suscLayer && !map.hasLayer(suscLayer)) suscLayer.addTo(map);
+        if (waterLayer && map.hasLayer(waterLayer)) map.removeLayer(waterLayer);
       });
-      document.getElementById('btn-scene-ref').addEventListener('click', function() {
-        if (recentWater) map.removeLayer(recentWater);
+      document.getElementById('btn-scene-eau').addEventListener('click', function() {
+        if (waterLayer && !map.hasLayer(waterLayer)) waterLayer.addTo(map);
+        if (suscLayer && map.hasLayer(suscLayer)) map.removeLayer(suscLayer);
       });
     })();
   </script>
